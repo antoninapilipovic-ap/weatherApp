@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Vreme danas — vremenska prognoza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+    <body>
+        <main class="app-shell">
+            <header class="topbar">
+            <a class="brand" href="#" aria-label="Vreme danas — početna">
+                <span class="brand-mark" aria-hidden="true">☀</span>
+                <span>vreme<span class="brand-light">danas</span></span>
+            </a>
+            <span class="today-label" id="todayLabel"></span>
+            </header>
+
+        <section class="intro" aria-labelledby="pageTitle">
+            <p class="eyebrow">VREMENSKA PROGNOZA</p>
+            <h1 id="pageTitle">Pronađi svoje <span>vreme.</span></h1>
+            <p class="intro-copy">Unesi grad i saznaj kakvo te vreme danas očekuje.</p>
+        </section>
+
+        <form class="search-form" id="searchForm" role="search">
+            <span class="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <label class="sr-only" for="cityInput">Naziv grada</label>
+            <input id="cityInput" name="city" type="search" placeholder="Unesi grad…" value="Belgrade" autocomplete="off" required>
+            <button class="search-button" id="searchButton" type="submit">Pretraži <span aria-hidden="true">→</span></button>
+        </form>
+
+        <p class="status-message" id="statusMessage" role="status" aria-live="polite"></p>
+
+        <section class="weather-card" id="weatherCard" aria-label="Trenutno vreme" hidden>
+            <div class="weather-topline">
+                <div class="location-line">
+                    <span class="pin-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg>
+                    </span>
+                    <div><h2 id="cityName">Beograd</h2><p id="countryName">Srbija</p></div>
+                </div>
+                <span class="live-pill"><span></span> UŽIVO</span>
+            </div>
+
+            <div class="current-weather">
+                <div class="temperature-wrap"><span class="temperature" id="temperature">--</span><span class="degree">°</span></div>
+                <div class="weather-summary">
+                    <span class="weather-icon" id="weatherIcon" aria-hidden="true">☀️</span>
+                    <p id="weatherDescription">Vedro</p>
+                </div>
+            </div>
+
+            <div class="weather-divider"></div>
+
+            <div class="weather-details">
+                <article class="detail-item">
+                    <span class="detail-icon humidity-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10.5 12 3.5 12 3.5Z" stroke="currentColor" stroke-width="1.7"/><path d="M9 16a3 3 0 0 0 3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </span>
+                    <div><p class="detail-label">Vlažnost vazduha</p><p class="detail-value"><span id="humidity">--</span><small>%</small></p></div>
+                </article>
+                <article class="detail-item">
+                    <span class="detail-icon wind-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M3 8h12a2.5 2.5 0 1 0-2.4-3.2M2 12h17a2.5 2.5 0 1 1-2.4 3.2M4 16h8a2 2 0 1 1-1.9 2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </span>
+                    <div><p class="detail-label">Brzina vetra</p><p class="detail-value"><span id="windSpeed">--</span><small> km/h</small></p></div>
+                </article>
+            </div>
+            <p class="updated-at" id="updatedAt"></p>
+        </section>
+
+        <footer class="footer"><span>Podaci o vremenu</span><span class="footer-dot">·</span><span>Open-Meteo</span></footer>
+        </main>
+    <script src="script.js"></script>
+    </body>
+</html>
